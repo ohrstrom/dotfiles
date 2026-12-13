@@ -1,0 +1,9 @@
+[user]
+	name = Jonas Ohrstrom
+	email = ohrstrom@gmail.com
+[pull]
+	rebase = false
+[core]
+	autocrlf = input
+[init]
+	defaultBranch = main

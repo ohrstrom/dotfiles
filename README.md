@@ -9,8 +9,8 @@ Alos contains dev setup and bootstrapping.
 Clone the repository:
 
 ```sh
-git clone <repo-url> ~/dotfiles
-cd ~/dotfiles
+git clone <repo-url> ~/code/dotfiles
+cd ~/code/dotfiles
 ```
 
 Run the installer:
