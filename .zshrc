@@ -18,19 +18,38 @@ compinit
 PROMPT='%1~ > '
 RPROMPT=''
 
-# Aliases
+# Utility
+alias pw='env LC_CTYPE=C LC_ALL=C tr -dc "A-Z" < /dev/urandom | head -c 24; echo'
+alias reload='source ~/.zshrc'
+
+# Navigation
 alias ..='cd ..'
 alias ...='cd ../..'
+alias '~'='cd ~'
+alias -- -='cd -'
+
+# Listing
 alias ll='ls -alF'
 alias lt='ls -ltr'
+
+# Git
 alias gs='git status'
 alias ga='git add .'
 alias gc='git commit -m'
 alias gp='git push'
 alias gl='git log --oneline --graph --decorate'
 alias gco='git checkout'
+
+# Docker
+alias dps='docker ps'
 alias dc='docker compose'
-alias reload='exec zsh -l'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dcl='docker compose logs'
+alias dcps='docker compose ps'
+
+# Media
+alias ffp='ffplay -nodisp -hide_banner -icy 1 -loglevel verbose'
 
 # Integrations
 if (( $+commands[direnv] )); then
