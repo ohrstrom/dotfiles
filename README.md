@@ -53,3 +53,11 @@ Configuration files are symlinked from this repository into `$HOME`.
 ## Philosophy
 
 Keep it simple. No shell frameworks, redundant version managers, or automatic updates during shell startup.
+
+
+## Zellij
+
+```
+mkdir -p ~/.config/zellij
+
+```

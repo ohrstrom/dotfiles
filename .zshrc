@@ -57,6 +57,7 @@ alias ffp='ffplay -nodisp -hide_banner -icy 1 -loglevel verbose'
 
 # Integrations
 if (( $+commands[direnv] )); then
+  export DIRENV_LOG_FORMAT=""
   eval "$(direnv hook zsh)"
 fi
 
@@ -64,7 +65,16 @@ if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh)"
 fi
 
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
+
 if (( $+commands[atuin] )); then
   eval "$(atuin init zsh --disable-ctrl-r --disable-up-arrow)"
   bindkey '^A' atuin-search
 fi
+
+# Zellij project sessions
+zj() {
+  zellij attach --create "${1:-${PWD:t}}"
+}

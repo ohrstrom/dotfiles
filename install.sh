@@ -22,7 +22,7 @@ elif [[ -x /usr/local/bin/brew ]]; then
 fi
 
 # CLI utilities
-brew install direnv zoxide atuin
+brew install direnv zoxide atuin fzf
 
 # uv
 if [[ ! -x "$HOME/.local/bin/uv" ]]; then
