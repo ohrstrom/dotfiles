@@ -10,6 +10,9 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_REDUCE_BLANKS
 setopt HIST_FIND_NO_DUPS
 
+# Runtime
+export PYRIGHT_PYTHON_GLOBAL_NODE=on
+
 # Completion
 autoload -Uz compinit
 compinit
@@ -47,6 +50,7 @@ alias dcu='docker compose up -d'
 alias dcd='docker compose down'
 alias dcl='docker compose logs'
 alias dcps='docker compose ps'
+alias dcls='docker compose ls'
 
 # Media
 alias ffp='ffplay -nodisp -hide_banner -icy 1 -loglevel verbose'
