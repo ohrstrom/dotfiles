@@ -71,4 +71,5 @@ link_file .zprofile
 link_file .zshrc
 link_file .gitconfig
 
+
 echo "Done. Run: exec zsh -l"
