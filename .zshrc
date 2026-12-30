@@ -100,3 +100,25 @@ zjar() {
   local session="${1:-${PWD:t}}"
   ssh -t lbox "zsh -lc 'zellij attach ${(q)session}'"
 }
+
+# tmux-based project sessions
+tj() {
+  tmux new-session -A -s "${1:-${PWD:t}}" -c "$PWD"
+}
+
+# tmux-based remote project sessions
+tjr() {
+  local session="${1:-${PWD:t}}"
+  local remote_dir="${PWD#$HOME/}"
+  local cmd="cd ~/${(q)remote_dir} && tmux new-session -A -s ${(q)session}"
+
+  ssh -t lbox "zsh -lc ${(q)cmd}"
+}
+
+# tmux-based remote sessions (attach only)
+tjar() {
+  local session="${1:-${PWD:t}}"
+  local cmd="tmux attach-session -t ${(q)session}"
+
+  ssh -t lbox "zsh -lc ${(q)cmd}"
+}
