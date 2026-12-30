@@ -4,7 +4,8 @@ show_startup_tips false
 show_release_notes false
 show_setup_screen false
 
-default_layout "compact"
+//default_layout "compact"
+default_layout "default"
 
 // pane_frames false
 // session_indicator false
