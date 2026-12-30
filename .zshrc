@@ -18,7 +18,15 @@ autoload -Uz compinit
 compinit
 
 # Prompt
-PROMPT='%1~ > '
+# PROMPT='%1~ > '
+# RPROMPT=''
+
+# Prompt
+if [[ -n "$SSH_CONNECTION" ]]; then
+  PROMPT='%F{cyan}%m:%1~%f > '
+else
+  PROMPT='%1~ > '
+fi
 RPROMPT=''
 
 # Utility
@@ -77,4 +85,9 @@ fi
 # Zellij project sessions
 zj() {
   zellij attach --create "${1:-${PWD:t}}"
+}
+
+# Remote Zellij sessions
+zjr() {
+  ssh -t lbox "zsh -lc 'zellij attach --create ${(q)1} options --theme nord'"
 }
