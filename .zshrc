@@ -89,5 +89,14 @@ zj() {
 
 # Remote Zellij sessions
 zjr() {
-  ssh -t lbox "zsh -lc 'zellij attach --create ${(q)1} options --theme nord'"
+  local session="${1:-${PWD:t}}"
+  local remote_dir="${PWD#$HOME/}"
+
+  ssh -t lbox "zsh -lc 'cd ~/${(q)remote_dir} && zellij attach --create ${(q)session} options --theme nord'"
+}
+
+# Remote Zellij sessions (attach only)
+zjar() {
+  local session="${1:-${PWD:t}}"
+  ssh -t lbox "zsh -lc 'zellij attach ${(q)session}'"
 }
